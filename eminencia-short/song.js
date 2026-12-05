@@ -87,13 +87,18 @@ drums.addMono(I.crash(5), T(12), 0.35);
 // the end card: the jingle one last time, tiny, on a music box
 playJingle(sc.hooks[0].map((n) => ({ ...n, t: n.t + T(12, 2) - T(2) })), 'box', 0.28);
 
+// ---------- the voiceover (cloned AI narrator, lines in voice/*.wav, placed by score.js) ----------
+const voice = bus();
+for (const ln of sc.vo || []) { const b = MIX.loadAudio(path.join(__dirname, 'voice', ln.id + '.wav')); voice.addStereo(b.L, b.R, ln.at, ln.gain || 1); }
+
 // ---------- mix ----------
 const room = reverb(verb, { room: 0.7, damp: 0.4 });
 const music = [drums, bass, pad, keys, lead, brass, crowd];
 for (const b of music) MIX.gate(b, ev.scratch - BEAT * 0.5, ev.crown - 0.01, 0.01); // an 8th of held breath, then the scratch // the silence after the scratch
 MIX.sidechain([pad, bass], edm.kicks, { depth: 0.45 });
-const stems = { drums, bass, pad, keys, lead, brass, crowd, fx, verb: room };
-const GAIN = { drums: 1, bass: 0.8, pad: 1, keys: 1, lead: 1.4, brass: 1.8, crowd: 1.6, fx: 1, verb: 0.5 };
+MIX.duck(music, voice, { depth: 0.6 });
+const stems = { drums, bass, pad, keys, lead, brass, crowd, fx, voice, verb: room };
+const GAIN = { drums: 1, bass: 0.8, pad: 1, keys: 1, lead: 1.4, brass: 1.8, crowd: 1.6, fx: 1, voice: 1.6, verb: 0.5 };
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? path.join(__dirname, 'out') : null });
 MIX.highpass(mix, 28);
 MIX.fadeOut(mix, DURATION - 0.8, DURATION);
