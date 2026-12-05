@@ -198,7 +198,8 @@
   function question(ctx, t) {
     ctx.fillStyle = '#1A1726'; ctx.fillRect(0, 0, W, H);
     // a wall of faces looking at the stage, frozen; their eyes swing to her on the bubble
-    const turn = clamp((t - T(8, 1)) / 0.15);
+    const QV = S.vo.find((v) => v.id === 'q');
+    const turn = clamp((t - QV.at) / 0.15);
     for (let r = 0; r < 6; r++) for (let i = 0; i < 9; i++) {
       const k = r * 9 + i, x = 60 + i * 125 + (r % 2) * 60, y = 760 + r * 150;
       if (Math.abs(x - 540) < 130 && y > 1000 && y < 1500) continue; // room for her
@@ -212,11 +213,11 @@
     ctx.save(); ctx.fillStyle = 'rgba(10,8,20,0.35)'; ctx.fillRect(0, 0, W, H); ctx.restore();
     // a spotlight on her
     ctx.save(); const g = ctx.createRadialGradient(540, 1250, 40, 540, 1250, 520); g.addColorStop(0, 'rgba(255,240,200,0.45)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.fillRect(0, 600, W, 1300); ctx.restore();
-    const talkingNow = t >= T(8, 1) && t < T(8, 3.4);
+    const talkingNow = t >= QV.at && t < QV.at + QV.dur;
     Ch.person(ctx, { x: 540, y: 1720, s: 1.35, pose: 'stand', style: ASKER, gesture: 'pointUp', mouth: talkingNow ? talking(t) : 'flat', brows: 'up', eyes: 'normal', seed: 1700 });
     // the speech bubble
-    if (t >= T(8, 1)) {
-      const p = ease.outBack(clamp((t - T(8, 1)) / 0.18), 2.5);
+    if (t >= QV.at) {
+      const p = ease.outBack(clamp((t - QV.at) / 0.18), 2.5);
       ctx.save(); ctx.translate(540, 470); ctx.scale(p, p);
       G.rrect(ctx, -400, -150, 800, 300, 60, { fill: '#FFFFFF', lw: 6, seed: 1800 });
       G.poly(ctx, [[-40, 140], [40, 140], [10, 260]], { fill: '#FFFFFF', lw: 6, seed: 1801, step: 30 });
@@ -235,9 +236,10 @@
     const a = t - ev.stare;
     ctx.fillStyle = '#0E0C16'; ctx.fillRect(0, 0, W, H);
     ctx.save(); const g = ctx.createRadialGradient(540, 1100, 60, 540, 1100, 800); g.addColorStop(0, 'rgba(255,240,200,0.5)'); g.addColorStop(1, 'rgba(255,240,200,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); ctx.restore();
-    Ch.person(ctx, { x: 540, y: 2650, s: 3.3, pose: 'stand', style: AGES[3], eyes: 'wide', mouth: 'o', brows: 'worried', sweat: clamp(a / 0.6), look: 0.15 * Math.sin(a * 9), seed: 530 });
+    const DV = S.vo.find((v) => v.id === 'd'), dTalk = t >= DV.at && t < DV.at + DV.dur;
+    Ch.person(ctx, { x: 540, y: 2650, s: 3.3, pose: 'stand', style: AGES[3], eyes: 'wide', mouth: dTalk ? talking(t) : 'o', brows: 'worried', sweat: clamp(a / 0.6), look: 0.15 * Math.sin(a * 9), seed: 530 });
     // a single tick-tock in the silence
-    for (let b = 1; b < 4; b++) { const tb = T(9, b); if (t >= tb) { ctx.save(); ctx.globalAlpha = clamp(1 - (t - tb) / 0.5); G.text(ctx, b % 2 ? 'tic…' : 'tac…', b % 2 ? 180 : 820, 1440, { size: 60, fam: 'Caveat', align: 'center', color: '#B8B0C8' }); ctx.restore(); } }
+    for (let b = 99; b < 4; b++) { const tb = T(9, b); if (t >= tb) { ctx.save(); ctx.globalAlpha = clamp(1 - (t - tb) / 0.5); G.text(ctx, b % 2 ? 'tic…' : 'tac…', b % 2 ? 180 : 820, 1440, { size: 60, fam: 'Caveat', align: 'center', color: '#B8B0C8' }); ctx.restore(); } }
   }
 
   // ---------- 5. the coronation ----------
@@ -279,7 +281,8 @@
   // ---------- 6. the end card ----------
   function endCard(ctx, t) {
     ctx.fillStyle = '#16131F'; ctx.fillRect(0, 0, W, H);
-    const lines = [[T(12), 'MISMO TEMA.', '#F2B84B'], [T(12, 1.5), 'MISMA DIAPO.', '#F2B84B'], [T(12, 3), '30 AÑOS.', '#E0503E']];
+    const P = S.endPops;
+    const lines = [[P[0], 'MISMO TEMA.', '#F2B84B'], [P[1], 'MISMA DIAPO.', '#F2B84B'], [P[2], '30 AÑOS.', '#E0503E']];
     lines.forEach(([t0, s, col], k) => {
       const p = ease.outBack(clamp((t - t0) / 0.2), 2.6);
       if (p <= 0) return;
@@ -289,8 +292,8 @@
       ctx.restore();
     });
     // the little slide icon, the same slide, tiny
-    if (t >= T(12, 3)) { ctx.save(); ctx.globalAlpha = clamp((t - T(12, 3)) / 0.3); slide(ctx, SAFE.x + SAFE.w / 2 - 200, 1060, 400, 288, 'mi_tema_v88.ppt', t); ctx.restore(); }
-    const q = clamp((t - T(13, 2)) / 0.3);
+    if (t >= P[2]) { ctx.save(); ctx.globalAlpha = clamp((t - P[2]) / 0.3); slide(ctx, SAFE.x + SAFE.w / 2 - 200, 1060, 400, 288, 'mi_tema_v88.ppt', t); ctx.restore(); }
+    const q = clamp((t - S.vo.find((v) => v.id === 'n7').at) / 0.3);
     if (q > 0) { ctx.save(); ctx.globalAlpha = q; G.text(ctx, '¿A quién te recuerda?', SAFE.x + SAFE.w / 2, 1450, { size: 72, fam: 'Caveat', align: 'center', color: '#FFF8E8' }); ctx.restore(); }
   }
 

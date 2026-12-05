@@ -14,7 +14,7 @@
   const SAFE = U.safeArea(W, H);
   const clock = makeClock({ bpm: 128, offset: 0.3 });
   const { T, BEAT } = clock;
-  const DURATION = T(14) + 0.6;
+  const DURATION = T(14) + 1.4;
 
   const ev = {
     idea: T(1), // the lightbulb: he has found HIS topic
@@ -59,6 +59,24 @@
     { t: ev.crown, end: ev.end, kicker: '', text: 'Y te crees una eminencia.' },
   ];
 
+  // the voiceover: an AI narrator voice cloned with F5-TTS (voice/*.wav); the asker and the doctor are the
+  // same voice pitch-shifted. Every line starts here, so the music ducks and the pictures pop on these times.
+  const vo = [
+    { id: 'n1', at: 0.35, dur: 0.96, who: 'narrator' },
+    { id: 'n1b', at: T(1, 1), dur: 0.69, who: 'narrator' },
+    { id: 'n2', at: T(2, 1.5), dur: 1.18, who: 'narrator' },
+    { id: 'n3', at: T(4, 1.5), dur: 0.51, who: 'narrator' },
+    { id: 'n4', at: T(6, 1.5), dur: 1.70, who: 'narrator' },
+    { id: 'q', at: T(8, 0.5), dur: 1.23, who: 'asker' },
+    { id: 'd', at: T(9, 1), dur: 0.82, who: 'doctor' },
+    { id: 'n5', at: T(10, 2), dur: 1.53, who: 'narrator' },
+    { id: 'e1', at: T(12) + 0.05, dur: 0.74, who: 'narrator' },
+    { id: 'e2', at: T(12, 2), dur: 0.84, who: 'narrator' },
+    { id: 'e3', at: T(13), dur: 0.81, who: 'narrator' },
+    { id: 'n7', at: T(13, 2), dur: 1.05, who: 'narrator' }
+  ];
+  const endPops = ['e1', 'e2', 'e3'].map((id) => vo.find((v) => v.id === id).at);
+
   const markers = {
     idea: { t: ev.idea, sync: 'av' }, // lightbulb pop + bell
     talk1: { t: ev.talk1, sync: 'av' }, // slide click + jingle
@@ -70,6 +88,6 @@
     end: ev.end,
   };
 
-  const SCORE = { FPS, FORMAT, W, H, SAFE, DURATION, clock, T, BEAT, S, m, chords, chordAt, ev, talks, hooks, subtitles, markers };
+  const SCORE = { FPS, FORMAT, W, H, SAFE, DURATION, clock, T, BEAT, S, m, chords, chordAt, ev, talks, hooks, subtitles, markers, vo, endPops };
   if (node) module.exports = SCORE; else globalThis.SCORE = SCORE;
 })();

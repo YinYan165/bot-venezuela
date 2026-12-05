@@ -62,9 +62,9 @@ for (let i = 0; i < 30; i++) {
 // ---------- "¿y de otro tema?": scratch, silence, a lonely cough-tick ----------
 fx.addMono(I.scratch(0.34), ev.scratch, 0.55);
 fx.addMono(I.thud(140, 0.08), ev.scratch, 0.5);
-fx.addMono(I.pop(900), T(8, 1), 0.2); // the speech bubble
+fx.addMono(I.pop(900), sc.vo.find((v) => v.id === 'q').at, 0.2); // the speech bubble
 fx.addMono(I.bwomp(), ev.stare, 0.45);
-for (let b = 1; b < 4; b++) fx.addMono(I.woodTick(b % 2 ? 1.2 : 1), T(9, b), 0.14, b % 2 ? 0.3 : -0.3); // a clock in the silence
+for (let b = 99; b < 4; b++) fx.addMono(I.woodTick(b % 2 ? 1.2 : 1), T(9, b), 0.14, b % 2 ? 0.3 : -0.3); // a clock in the silence
 
 // ---------- the coronation: timpani, a fanfare, a choir ----------
 drums.addMono(I.crash(4), ev.crown, 0.55);
@@ -96,9 +96,9 @@ const room = reverb(verb, { room: 0.7, damp: 0.4 });
 const music = [drums, bass, pad, keys, lead, brass, crowd];
 for (const b of music) MIX.gate(b, ev.scratch - BEAT * 0.5, ev.crown - 0.01, 0.01); // an 8th of held breath, then the scratch // the silence after the scratch
 MIX.sidechain([pad, bass], edm.kicks, { depth: 0.45 });
-MIX.duck(music, voice, { depth: 0.6 });
+MIX.duck(music, voice, { depth: 0.72 });
 const stems = { drums, bass, pad, keys, lead, brass, crowd, fx, voice, verb: room };
-const GAIN = { drums: 1, bass: 0.8, pad: 1, keys: 1, lead: 1.4, brass: 1.8, crowd: 1.6, fx: 1, voice: 1.6, verb: 0.5 };
+const GAIN = { drums: 1, bass: 0.8, pad: 1, keys: 1, lead: 1.4, brass: 1.8, crowd: 1.6, fx: 1, voice: 2.0, verb: 0.5 };
 const mix = MIX.mixdown(stems, GAIN, { stemDir: process.env.STEMS ? path.join(__dirname, 'out') : null });
 MIX.highpass(mix, 28);
 MIX.fadeOut(mix, DURATION - 0.8, DURATION);
