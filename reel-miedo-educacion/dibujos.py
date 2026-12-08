@@ -173,7 +173,7 @@ def speech_bubble(img, x, y, w, text, tail_to, font_size=40, color=WHITE, ink=IN
         text_c(d, x + w / 2, y + 25 + i * lh, ln, font, ink)
 
 # ----------------------------------------------------------- personajes
-def lucia(img, x, y, s=1.0, pose="stand", face="happy", look=1, glass_kind="hand"):
+def lucia(img, x, y, s=1.0, pose="stand", face="happy", look=1, glass_kind="hand", stride=1.0):
     """Sofía: x,y = punto entre los pies. look=1 mira a la derecha, -1 izquierda."""
     d = ImageDraw.Draw(img)
     k = s
@@ -182,16 +182,21 @@ def lucia(img, x, y, s=1.0, pose="stand", face="happy", look=1, glass_kind="hand
     sh = rot(x, y - 245 * k, hip[0], hip[1], lean)
     head = rot(x, y - 318 * k, hip[0], hip[1], lean)
     # piernas
+    SHOE = (120, 70, 60)
     if pose == "run":
-        poly_limb(d, [hip, (x + 45 * k * look, y - 60 * k), (x + 75 * k * look, y - 8 * k)], 22 * k, SKIN)
-        poly_limb(d, [hip, (x - 30 * k * look, y - 55 * k), (x - 85 * k * look, y - 40 * k)], 22 * k, SKIN)
-        limb(d, (x + 75 * k * look, y - 8 * k), (x + 100 * k * look, y - 6 * k), 22 * k, (120, 70, 60))
-        limb(d, (x - 85 * k * look, y - 40 * k), (x - 105 * k * look, y - 52 * k), 22 * k, (120, 70, 60))
+        # stride: -1..1, alterna qué pierna va delante (ciclo de carrera)
+        for sg in (stride, -stride):
+            fx = x + 80 * k * look * sg
+            fy = y - 8 * k - (36 * k if sg < 0 else 0) * abs(sg)
+            kx = x + (40 * sg + 12) * k * look
+            poly_limb(d, [hip, (kx, y - 62 * k), (fx, fy)], 22 * k, SKIN)
+            limb(d, (fx, fy), (fx + 24 * k * look, fy + (0 if sg >= 0 else -10 * k)), 22 * k, SHOE)
     elif pose == "careful":
-        poly_limb(d, [hip, (x - 22 * k, y - 6 * k)], 22 * k, SKIN)
-        poly_limb(d, [hip, (x + 30 * k * look, y - 6 * k)], 22 * k, SKIN)
-        limb(d, (x - 22 * k, y - 6 * k), (x - 2 * k, y - 4 * k), 22 * k, (120, 70, 60))
-        limb(d, (x + 30 * k * look, y - 6 * k), (x + 50 * k * look, y - 4 * k), 22 * k, (120, 70, 60))
+        for sg in (stride, -stride):
+            fx = x + (4 + 26 * sg) * k * look
+            fy = y - 6 * k - (10 * k if sg < 0 else 0) * abs(sg)
+            poly_limb(d, [hip, (fx, fy)], 22 * k, SKIN)
+            limb(d, (fx, fy), (fx + 20 * k * look, fy + 2 * k), 22 * k, SHOE)
     else:
         for dx in (-24, 24):
             limb(d, (x + dx * k * 0.6, hip[1]), (x + dx * k, y - 6 * k), 22 * k, SKIN)
@@ -206,7 +211,8 @@ def lucia(img, x, y, s=1.0, pose="stand", face="happy", look=1, glass_kind="hand
     front, back = (rsh, lsh) if look > 0 else (lsh, rsh)
     hand_pos = None
     if pose == "run":
-        poly_limb(d, [back, (back[0] - 55 * k * look, back[1] + 40 * k), (back[0] - 70 * k * look, back[1] + 5 * k)], 18 * k, SKIN)
+        poly_limb(d, [back, (back[0] - 45 * k * look * stride, back[1] + 45 * k),
+                      (back[0] - 62 * k * look * stride, back[1] + 10 * k)], 18 * k, SKIN)
         hand_pos = (front[0] + 95 * k * look, front[1] - 20 * k)
         poly_limb(d, [front, (front[0] + 50 * k * look, front[1] + 30 * k), hand_pos], 18 * k, SKIN)
     elif pose == "frozen":
@@ -260,7 +266,8 @@ def draw_face(d, fx, fy, k, face, look):
             for sx in (-1, 1):
                 limb(d, (fx + sx * ex - 10 * k, fy - 18 * k), (fx + sx * ex + 10 * k, fy - 20 * k), 4 * k, INK)
         elif face == "think":
-            d.arc([P(fx - 14 * k, fy + 18 * k), P(fx + 14 * k, fy + 38 * k)], 200, 340, fill=INK, width=int(5 * k * S))
+            limb(d, (fx - 7 * k, fy + 30 * k), (fx + 9 * k, fy + 28 * k), 5 * k, INK)
+            limb(d, (fx + ex - 9 * k, fy - 19 * k), (fx + ex + 9 * k, fy - 23 * k), 4 * k, INK)
         elif face == "sad":
             d.arc([P(fx - 16 * k, fy + 26 * k), P(fx + 16 * k, fy + 46 * k)], 200, 340, fill=INK, width=int(5 * k * S))
     circle(d, fx - 36 * k, fy + 22 * k, 9 * k, BLUSH)
