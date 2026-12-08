@@ -1,4 +1,4 @@
-"""Fotogramas de prueba del reel «¿Obedece o entiende?» con Lucía."""
+"""Fotogramas de prueba del reel «¿Obedece o entiende?» con Sofía."""
 import os
 
 from PIL import Image, ImageDraw
@@ -13,10 +13,10 @@ KW = ("miedo", "amenaza", "conciencia", "entiende", "obedece")
 def f1_gancho():
     img = new_canvas((14, 12, 11))
     d = ImageDraw.Draw(img)
-    # foco de luz sobre Lucía
+    # foco de luz sobre Sofía
     d.ellipse([P(300, 1250), P(780, 1330)], fill=(48, 42, 36))
     lucia(img, 540, 1290, s=1.1, pose="frozen", face="scared", look=1, glass_kind="none")
-    # sombra del dedo sobre Lucía
+    # sombra del dedo sobre Sofía
     sh = Image.new("RGBA", img.size, (0, 0, 0, 0))
     ImageDraw.Draw(sh).polygon([P(470, 860), P(610, 860), P(800, 1300), P(280, 1300)], fill=(0, 0, 0, 90))
     img.alpha_composite(sh)
@@ -32,7 +32,7 @@ def f2_corre():
     motion_lines(d, 430, 1020)
     card_outline(img)
     text_c(d, W / 2, 250, "Mira esta escena dos veces.", F("InterDisplay-SemiBold.otf", 44), GREY)
-    subtitle(img, 1580, "Lucía corre por casa con un vaso.", size=62)
+    subtitle(img, 1580, "Sofía corre por casa con un vaso.", size=62)
     return img
 
 def f3_amenaza():

@@ -30,9 +30,9 @@ GREY = (150, 144, 134)
 YELLOW = (255, 204, 0)
 SKIN = (241, 194, 160)
 SKIN_SHADE = (226, 172, 136)
-HAIR_L = (92, 58, 38)      # pelo de Lucía
+HAIR_L = (92, 58, 38)      # pelo de Sofía
 HAIR_M = (52, 36, 30)      # pelo de la madre
-DRESS = (255, 196, 36)     # vestido de Lucía (amarillo = protagonista)
+DRESS = (255, 196, 36)     # vestido de Sofía (amarillo = protagonista)
 MOM_TOP = (205, 104, 78)
 MOM_PANTS = (58, 74, 104)
 GLASS = (210, 236, 245)
@@ -165,7 +165,7 @@ def speech_bubble(img, x, y, w, text, tail_to, font_size=40, color=WHITE, ink=IN
 
 # ----------------------------------------------------------- personajes
 def lucia(img, x, y, s=1.0, pose="stand", face="happy", look=1, glass_kind="hand"):
-    """Lucía: x,y = punto entre los pies. look=1 mira a la derecha, -1 izquierda."""
+    """Sofía: x,y = punto entre los pies. look=1 mira a la derecha, -1 izquierda."""
     d = ImageDraw.Draw(img)
     k = s
     lean = {"run": 12, "stand": 0, "careful": 0, "frozen": -3}[pose] * look
