@@ -4,13 +4,22 @@ Todo se dibuja a doble resolución (S=2) y se reduce al final para que los
 bordes salgan suaves. Las coordenadas se escriben en el espacio 1080x1920.
 """
 import math
+import os
 
 from PIL import Image, ImageDraw, ImageFont
 
 W, H = 1080, 1920
 S = 2  # supermuestreo
 
-FD = "/usr/share/fonts/opentype/inter/"
+def _find_fonts():
+    """Carpeta con la fuente Inter (Linux o Mac)."""
+    for d in ("/usr/share/fonts/opentype/inter/", os.path.expanduser("~/Library/Fonts/"),
+              "/Library/Fonts/"):
+        if os.path.exists(os.path.join(d, "InterDisplay-Black.otf")):
+            return d
+    raise SystemExit("No encuentro la fuente Inter. Instálala desde https://rsms.me/inter/")
+
+FD = _find_fonts()
 _fonts = {}
 def F(name, size):
     key = (name, size)

@@ -19,7 +19,15 @@ OUT = os.path.dirname(os.path.abspath(__file__))
 W, H, FPS = 1080, 1920, 30
 DUR = 68.0
 
-FD = "/usr/share/fonts/opentype/inter/"
+def _find_fonts():
+    """Carpeta con la fuente Inter (Linux o Mac)."""
+    for d in ("/usr/share/fonts/opentype/inter/", os.path.expanduser("~/Library/Fonts/"),
+              "/Library/Fonts/"):
+        if os.path.exists(os.path.join(d, "InterDisplay-Black.otf")):
+            return d
+    raise SystemExit("No encuentro la fuente Inter. Instálala desde https://rsms.me/inter/")
+
+FD = _find_fonts()
 def F(name, size):
     return ImageFont.truetype(FD + name, size)
 
