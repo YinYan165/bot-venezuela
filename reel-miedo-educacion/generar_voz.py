@@ -23,7 +23,7 @@ FRASES = {
     "05_se_para": "Sofía se para. Pero en cuanto su madre se va… vuelve a correr.",
     "06_obedece": "Con miedo, obedece mientras la miras.",
     "07_conciencia": "Segunda vez: la conciencia.",
-    "08_explica": "Su madre se agacha y le explica: si corres, el vaso se puede romper y te puedes cortar.",
+    "08_explica": "Su madre se agacha y le explica: si vas corriendo, el vaso se puede romper y te puedes cortar.",
     "09_despacio": "Su madre se va… y Sofía camina despacio.",
     "10_entiende": "Con conciencia, entiende por qué. Y lo hace aunque no la mires.",
     "11_kant": "Kant ya lo decía: no es lo mismo hacer lo correcto por miedo, que hacerlo porque lo entiendes.",

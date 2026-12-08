@@ -64,7 +64,7 @@ def f5_conciencia():
     madre(img, 380, 1290, s=1.0, pose="crouch", face="calm", look=1)
     lucia(img, 700, 1290, s=1.0, pose="stand", face="think", look=-1)
     card_outline(img)
-    speech_bubble(img, 300, 440, 680, "Si corres, el vaso se puede romper y te puedes cortar.",
+    speech_bubble(img, 300, 440, 680, "Si vas corriendo, el vaso se puede romper y te puedes cortar.",
                   tail_to=(470, 860), font_size=40)
     label_pill(img, 300, "2 · CONCIENCIA")
     subtitle(img, 1580, "Le explica el porqué.", size=70)

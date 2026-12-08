@@ -281,7 +281,7 @@ def s4_conciencia(t):
         x = lerp(700, 860, prog(t, a9 + 0.5 * (b9 - a9), b10 + 0.8))
         sofia(img, x, t, pose="careful", face="focus", look=1, moving=True, speed=6)
     bubble(img, t, a8, b8 + 0.4, "conciencia",
-           lambda c: D.speech_bubble(c, 300, 440, 680, "Si corres, el vaso se puede romper y te puedes cortar.",
+           lambda c: D.speech_bubble(c, 300, 440, 680, "Si vas corriendo, el vaso se puede romper y te puedes cortar.",
                                      tail_to=(470, 860), font_size=42),
            tail=(470, 860))
     pill(img, t, a7, "2 · CONCIENCIA")
